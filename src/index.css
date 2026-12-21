@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Vazirmatn', system-ui, sans-serif;
+
+  /* سبز داروخانه */
+  --color-brand-50: #ecf8f2;
+  --color-brand-100: #d2eee0;
+  --color-brand-200: #a6dcc2;
+  --color-brand-300: #6fc39e;
+  --color-brand-400: #3fa77b;
+  --color-brand-500: #1f8c62;
+  --color-brand-600: #137551;
+  --color-brand-700: #0f5e42;
+  --color-brand-800: #0d4a35;
+  --color-brand-900: #0a3a2a;
+
+  /* خاکستری‌های متن */
+  --color-ink-700: #44403c;
+  --color-ink-800: #292524;
+  --color-ink-900: #1c1917;
+  --color-ink-950: #0c0a09;
+
+  --color-cream: #f5f5f4;
+
+  --animate-pop: pop 0.16s ease-out;
+  --animate-slide: slide 0.2s ease-out;
+  --animate-slide-r: slide-r 0.2s ease-out;
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-r {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes slide {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink-800 antialiased; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
